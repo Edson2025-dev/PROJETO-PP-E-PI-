@@ -1,0 +1,166 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Início | Agenda IFRN{% endblock %}
+
+{% block conteudo %}
+
+
+<section class="boas-vindas">
+
+    <div class="boas-vindas-conteudo">
+
+        <p class="etiqueta">IFRN • CAMPUS CAICÓ</p>
+
+        <h1>
+            Organize seus agendamentos
+            de forma simples.
+        </h1>
+
+        <p class="texto-boas-vindas">
+            Consulte os espaços do campus e solicite
+            sua utilização de maneira prática e organizada.
+        </p>
+
+        <div class="acoes-inicio">
+
+            <a href="{{ url_for('agendar') }}" class="botao">
+                + Nova solicitação
+            </a>
+
+            <a href="{{ url_for('listar_espacos') }}" class="botao-secundario">
+                Consultar espaços
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="painel-numero">
+
+        <div class="icone-painel">▤</div>
+
+        <strong>{{ total }}</strong>
+
+        <span>
+            Solicitação(ões)
+            registrada(s)
+        </span>
+
+    </div>
+
+</section>
+
+
+
+<section class="secao">
+
+    <div class="titulo-secao">
+        <div>
+            <p class="etiqueta">ACESSO RÁPIDO</p>
+            <h2>O que deseja fazer?</h2>
+        </div>
+    </div>
+
+    <div class="grade atalhos">
+
+        <a href="{{ url_for('agendar') }}" class="cartao cartao-atalho">
+
+            <div class="icone">+</div>
+
+            <h3>Solicitar agendamento</h3>
+
+            <p>
+                Preencha os dados e solicite
+                a utilização de um espaço.
+            </p>
+
+            <span class="link-atalho">
+                Fazer solicitação →
+            </span>
+
+        </a>
+
+
+        <a href="{{ url_for('listar_espacos') }}" class="cartao cartao-atalho">
+
+            <div class="icone">▦</div>
+
+            <h3>Consultar espaços</h3>
+
+            <p>
+                Visualize os ambientes
+                cadastrados no sistema.
+            </p>
+
+            <span class="link-atalho">
+                Ver espaços →
+            </span>
+
+        </a>
+
+
+        <a href="{{ url_for('solicitacoes') }}" class="cartao cartao-atalho">
+
+            <div class="icone">☷</div>
+
+            <h3>Ver solicitações</h3>
+
+            <p>
+                Consulte os registros
+                de agendamentos realizados.
+            </p>
+
+            <span class="link-atalho">
+                Consultar registros →
+            </span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<section class="secao">
+
+    <div class="titulo-secao">
+
+        <div>
+            <p class="etiqueta">AMBIENTES DO CAMPUS</p>
+            <h2>Espaços cadastrados</h2>
+        </div>
+
+        <a class="link" href="{{ url_for('listar_espacos') }}">
+            Ver todos →
+        </a>
+
+    </div>
+
+
+    <div class="grade">
+
+        {% for espaco in espacos %}
+
+        <article class="cartao">
+
+            <div class="icone">▦</div>
+
+            <h3>{{ espaco.nome }}</h3>
+
+            <p>{{ espaco.categoria }}</p>
+
+        </article>
+
+        {% else %}
+
+        <p>Nenhum espaço cadastrado no momento.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

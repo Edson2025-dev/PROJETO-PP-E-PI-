@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Agenda IFRN{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topo">
+    <div class="container barra">
+        <a class="marca" href="{{ url_for('inicio') }}">Agenda <span>IFRN</span></a>
+
+        <nav>
+            <a href="{{ url_for('inicio') }}">Início</a>
+            <a href="{{ url_for('listar_espacos') }}">Espaços</a>
+            <a href="{{ url_for('agendar') }}">Solicitar</a>
+            <a href="{{ url_for('solicitacoes') }}">Solicitações</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container conteudo">
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensagem in mensagens %}
+            <div class="mensagem {{ categoria }}">{{ mensagem }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block conteudo %}{% endblock %}
+</main>
+
+<footer>
+    <div class="container">
+        Agenda IFRN — Sistema de agendamento de espaços
+    </div>
+</footer>
+</body>
+</html>

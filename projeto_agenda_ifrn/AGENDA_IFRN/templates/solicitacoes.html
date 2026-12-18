@@ -1,0 +1,134 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Solicitações | Agenda IFRN{% endblock %}
+
+{% block conteudo %}
+
+<section class="cabecalho-pagina">
+
+    <p class="etiqueta">GERENCIAMENTO DE AGENDAMENTOS</p>
+
+    <h1>Solicitações realizadas</h1>
+
+    <p>
+        Consulte os pedidos de utilização dos espaços
+        registrados no Agenda IFRN.
+    </p>
+
+</section>
+
+
+<section class="secao-solicitacoes">
+
+    <div class="titulo-secao">
+
+        <div>
+            <h2>Lista de solicitações</h2>
+
+            <p>
+                Acompanhe os registros enviados ao sistema.
+            </p>
+        </div>
+
+        <span class="contador-espacos">
+            {{ registros|length }} registro(s)
+        </span>
+
+    </div>
+
+
+    <div class="tabela-area">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Solicitante</th>
+                    <th>Espaço</th>
+                    <th>Data</th>
+                    <th>Horário</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in registros %}
+
+                <tr>
+
+                    <td>
+                        <strong>{{ item.solicitante }}</strong>
+                    </td>
+
+                    <td>
+                        {{ item.nome_espaco }}
+                    </td>
+
+                    <td>
+                        {{ item.data }}
+                    </td>
+
+                    <td>
+                        {{ item.horario }}
+                    </td>
+
+                    <td>
+
+                        {% if item.status == "Aprovado" %}
+
+                            <span class="estado aprovado">
+                                Aprovado
+                            </span>
+
+                        {% elif item.status == "Recusado" %}
+
+                            <span class="estado recusado">
+                                Recusado
+                            </span>
+
+                        {% else %}
+
+                            <span class="estado pendente">
+                                Pendente
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="sem-registros">
+
+                        <div class="icone-vazio">☷</div>
+
+                        <strong>Nenhuma solicitação encontrada</strong>
+
+                        <p>
+                            Quando um pedido for registrado,
+                            ele aparecerá nesta lista.
+                        </p>
+
+                        <a href="{{ url_for('agendar') }}" class="botao">
+                            Fazer solicitação
+                        </a>
+
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

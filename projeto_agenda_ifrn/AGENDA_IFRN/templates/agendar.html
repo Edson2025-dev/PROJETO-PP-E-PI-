@@ -1,0 +1,108 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Nova solicitação | Agenda IFRN{% endblock %}
+
+{% block conteudo %}
+
+<section class="cabecalho-pagina">
+    <p class="etiqueta">AGENDAMENTO DE ESPAÇOS</p>
+    <h1>Nova solicitação</h1>
+    <p>
+        Preencha as informações abaixo para solicitar
+        a utilização de um espaço do IFRN.
+    </p>
+</section>
+
+<div class="formulario-container">
+
+    <div class="formulario-topo">
+        <h2>Dados do agendamento</h2>
+        <p>Os campos marcados são obrigatórios.</p>
+    </div>
+
+    <form class="formulario" method="POST">
+
+        <div class="grupo-campo">
+            <label for="solicitante">Nome do solicitante</label>
+            <input
+                type="text"
+                id="solicitante"
+                name="solicitante"
+                placeholder="Digite seu nome completo"
+                maxlength="100"
+                required
+            >
+        </div>
+
+        <div class="grupo-campo">
+            <label for="espaco_id">Espaço desejado</label>
+
+            <select id="espaco_id" name="espaco_id" required>
+                <option value="">Selecione um espaço</option>
+
+                {% for espaco in espacos %}
+                <option value="{{ espaco.id }}">
+                    {{ espaco.nome }} — {{ espaco.categoria }}
+                </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="linha">
+
+            <div class="grupo-campo">
+                <label for="data">Data desejada</label>
+                <input
+                    type="date"
+                    id="data"
+                    name="data"
+                    required
+                >
+            </div>
+
+            <div class="grupo-campo">
+                <label for="horario">Horário</label>
+                <input
+                    type="time"
+                    id="horario"
+                    name="horario"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <div class="grupo-campo">
+            <label for="finalidade">Finalidade do agendamento</label>
+
+            <textarea
+                id="finalidade"
+                name="finalidade"
+                rows="5"
+                maxlength="500"
+                placeholder="Descreva o motivo da solicitação e a atividade que será realizada..."
+                required
+            ></textarea>
+
+            <small>
+                Informe brevemente o objetivo da utilização do espaço.
+            </small>
+        </div>
+
+        <div class="formulario-acoes">
+            <a href="{{ url_for('inicio') }}" class="botao-voltar">
+                Cancelar
+            </a>
+
+            <button type="submit" class="botao">
+                Enviar solicitação
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

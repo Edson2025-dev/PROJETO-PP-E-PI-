@@ -1,0 +1,96 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Espaços | Agenda-IFRN{% endblock %}
+
+{% block conteudo %}
+
+<section class="cabecalho-pagina">
+    <p class="etiqueta">ESTRUTURA DO CAMPUS</p>
+
+    <h1>Espaços cadastrados</h1>
+
+    <p>
+        Consulte os espaços disponíveis para utilização
+        e escolha o local desejado para seu agendamento.
+    </p>
+</section>
+
+<section class="secao-espacos">
+
+    <div class="titulo-secao">
+        <div>
+            <h2>Lista de espaços</h2>
+            <p>Conheça os ambientes cadastrados no Agenda IFRN.</p>
+        </div>
+
+        <span class="contador-espacos">
+            {{ espacos|length }} espaço(s)
+        </span>
+    </div>
+
+    <div class="grade">
+
+        {% for espaco in espacos %}
+
+        <article class="cartao cartao-espaco">
+
+            <div class="espaco-cabecalho">
+                <div class="icone-espaco">
+                    <span>▦</span>
+                </div>
+
+                <span class="estado">
+                    Cadastrado
+                </span>
+            </div>
+
+            <div class="espaco-informacoes">
+
+                <h3>{{ espaco.nome }}</h3>
+
+                <p class="categoria-espaco">
+                    {{ espaco.categoria }}
+                </p>
+
+                <p class="descricao-espaco">
+                    Espaço cadastrado para possíveis
+                    atividades e agendamentos no campus.
+                </p>
+
+            </div>
+
+            <div class="espaco-rodape">
+
+                <a
+                    href="{{ url_for('agendar') }}"
+                    class="botao-espaco"
+                >
+                    Solicitar utilização
+                </a>
+
+            </div>
+
+        </article>
+
+        {% else %}
+
+        <div class="mensagem-vazia">
+            <div class="icone-vazio">▦</div>
+
+            <h3>Nenhum espaço encontrado</h3>
+
+            <p>
+                Ainda não existem espaços cadastrados no sistema.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
+
