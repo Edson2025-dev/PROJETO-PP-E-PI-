@@ -19,3 +19,7 @@ O **Agenda IFRN** é um sistema web desenvolvido com o objetivo de facilitar as 
 - Edson Felix dos Santos
 - Daniel dos Santos Soares
 
+Documentação
+
+Acesse a documentação completa do projeto pelo link abaixo:
+https://docs.google.com/document/d/1mvCMrt6YuPCgeOQySyRo4pySHQ2zhvtT/edit?usp=sharing&ouid=102288626292592736637&rtpof=true&sd=true
